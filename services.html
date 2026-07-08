@@ -17,6 +17,7 @@
     />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://www.ciia.co.ke/services.html" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
 
     <link
       rel="stylesheet"
@@ -26,85 +27,11 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/chat.css" />
   </head>
   <body>
-    <!-- NAV -->
-    <nav
-      class="navbar-ciia scrolled"
-      id="navbar"
-      role="navigation"
-      aria-label="Main navigation"
-    >
-      <div class="container">
-        <a href="index.html" class="nav-logo" aria-label="CIIA Home">
-          <img
-            src="images/logo/CIIA Logo.png"
-            alt="CIIA logo"
-            class="nav-logo-icon"
-          />
-          <div class="nav-logo-text">
-            <span class="logo-main">CERUB</span>
-            <span class="logo-sub">Insurance & Investment Agency</span>
-          </div>
-        </a>
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li class="dropdown">
-            <a href="services.html" class="nav-link active"
-              >Services
-              <i
-                class="fas fa-chevron-down"
-                style="font-size: 0.6rem; margin-left: 4px"
-              ></i
-            ></a>
-            <div class="dropdown-menu-ciia">
-              <a href="#business" class="dropdown-item-ciia"
-                >Business Insurance</a
-              >
-              <a href="#life" class="dropdown-item-ciia">Life Insurance</a>
-              <a href="#motor" class="dropdown-item-ciia">Motor & Transport</a>
-              <a href="#health" class="dropdown-item-ciia">Health & Personal</a>
-              <a href="#agriculture" class="dropdown-item-ciia">Agriculture</a>
-              <a href="#investments" class="dropdown-item-ciia"
-                >Investments & Bonds</a
-              >
-            </div>
-          </li>
-          <li><a href="insights.html">Insights</a></li>
-          <li><a href="claims.html">Claims</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <div class="nav-cta">
-          <a href="contact.html" class="btn-primary-ciia">Get a Quote</a>
-        </div>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </nav>
-    <div class="nav-mobile-overlay" id="mobileOverlay"></div>
-    <nav class="nav-mobile" id="mobileNav">
-      <a href="index.html">Home</a><a href="about.html">About Us</a>
-      <div class="mobile-section-title">Services</div>
-      <a href="#business">Business Insurance</a
-      ><a href="#life">Life Insurance</a> <a href="#motor">Motor & Transport</a
-      ><a href="#health">Health & Personal</a>
-      <a href="#agriculture">Agriculture</a
-      ><a href="#investments">Investments & Bonds</a>
-      <a href="insights.html">Insights</a
-      ><a href="claims.html">Claims Support</a
-      ><a href="contact.html">Contact Us</a>
-      <div style="margin-top: 28px">
-        <a
-          href="contact.html"
-          class="btn-primary-ciia"
-          style="width: 100%; justify-content: center"
-          >Get a Quote</a
-        >
-      </div>
-    </nav>
+    <div id="site-header"></div>
 
     <!-- PAGE HERO -->
     <section class="page-hero" aria-labelledby="services-hero-heading">
@@ -168,48 +95,113 @@
             role="group"
             aria-label="Service category filter"
           >
-            <button class="filter-btn active" data-filter="all">
+            <button
+              class="filter-btn active"
+              data-filter="all"
+              data-title="All Services"
+              data-description="Explore the full range of insurance and financial protection solutions we arrange for individuals, businesses, and institutions."
+            >
               All Services
             </button>
-            <button class="filter-btn" data-filter="business">
+            <button
+              class="filter-btn"
+              data-filter="business"
+              data-title="Business Insurance"
+              data-description="Protection for property, liability, commercial assets, and operational risks for companies of all sizes."
+            >
               Business Insurance
             </button>
-            <button class="filter-btn" data-filter="life">
+            <button
+              class="filter-btn"
+              data-filter="life"
+              data-title="Life Insurance"
+              data-description="Life, savings, education, and legacy planning solutions that protect your family and future goals."
+            >
               Life Insurance
             </button>
-            <button class="filter-btn" data-filter="motor">
+            <button
+              class="filter-btn"
+              data-filter="motor"
+              data-title="Motor & Transport"
+              data-description="Motor vehicle, cargo, and transit coverage for personal and commercial use."
+            >
               Motor & Transport
             </button>
-            <button class="filter-btn" data-filter="health">
+            <button
+              class="filter-btn"
+              data-filter="health"
+              data-title="Health & Personal"
+              data-description="Medical, accident, and personal protection cover for individuals and families."
+            >
               Health & Personal
             </button>
-            <button class="filter-btn" data-filter="agriculture">
+            <button
+              class="filter-btn"
+              data-filter="personal"
+              data-title="Personal Insurance"
+              data-description="Home, travel, car, valuables, and personal accident solutions tailored to everyday life."
+            >
+              Personal Insurance
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="employee"
+              data-title="Employee Benefits"
+              data-description="Group medical, life, pension, and staff welfare programmes that support your workforce."
+            >
+              Employee Benefits
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="specialty"
+              data-title="Specialty Insurance"
+              data-description="Specialist cover for unique industries, leadership liability, cyber risks, and complex operations."
+            >
+              Specialty Insurance
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="agriculture"
+              data-title="Agriculture"
+              data-description="Agribusiness cover for crops, livestock, and greenhouse operations."
+            >
               Agriculture
             </button>
-            <button class="filter-btn" data-filter="investments">
+            <button
+              class="filter-btn"
+              data-filter="investments"
+              data-title="Investments & Bonds"
+              data-description="Bonds, funds, and financial guarantees for business and investment needs."
+            >
               Investments & Bonds
             </button>
           </div>
         </div>
 
-        <!-- ==============================
-         BUSINESS INSURANCE
-         ============================== -->
-        <div id="business" style="scroll-margin-top: 100px">
-          <div class="reveal mb-4">
-            <span class="section-eyebrow">Category 01</span>
-            <h2 class="section-title" style="font-size: 1.8rem">
-              Business Insurance
-            </h2>
-            <p style="color: #666; font-size: 0.9rem; max-width: 600px">
-              Comprehensive cover for businesses of all sizes — from SMEs to
-              large corporations and contractors.
-            </p>
-          </div>
+        <div class="reveal mb-4">
+          <span class="section-eyebrow">Selected Category</span>
+          <h2
+            id="servicesCategoryTitle"
+            class="section-title"
+            style="font-size: 1.5rem"
+          >
+            All Services
+          </h2>
+          <p
+            id="servicesCategoryDescription"
+            style="color: #666; font-size: 0.95rem; max-width: 700px"
+          >
+            Explore the full range of insurance and financial protection
+            solutions we arrange for individuals, businesses, and institutions.
+          </p>
         </div>
 
         <div class="services-grid mb-5" id="servicesGrid">
-          <article class="service-card reveal delay-1" data-category="business">
+          <article
+            class="service-card reveal delay-1"
+            id="business"
+            data-category="business"
+          >
             <div class="service-card-icon orange">
               <i class="fas fa-store"></i>
             </div>
@@ -593,6 +585,215 @@
             ></a>
           </article>
 
+          <!-- PERSONAL INSURANCE -->
+          <article
+            class="service-card reveal delay-1"
+            data-category="personal"
+            id="personal"
+            style="scroll-margin-top: 100px"
+          >
+            <div class="service-card-icon teal">
+              <i class="fas fa-home"></i>
+            </div>
+            <span class="cat-label">Personal Insurance</span>
+            <h3>Home Insurance</h3>
+            <p>
+              Protects your home and household contents against fire, theft,
+              flood, and other covered losses. Ideal for homeowners and tenants
+              who want reassurance for their biggest asset.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
+          <article class="service-card reveal delay-2" data-category="personal">
+            <div class="service-card-icon teal">
+              <i class="fas fa-car-side"></i>
+            </div>
+            <span class="cat-label">Personal Insurance</span>
+            <h3>Car Insurance</h3>
+            <p>
+              Keeps you covered against third-party liabilities, own damage, and
+              unforeseen road risks while giving you peace of mind on the road.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
+          <article class="service-card reveal delay-3" data-category="personal">
+            <div class="service-card-icon teal">
+              <i class="fas fa-globe-africa"></i>
+            </div>
+            <span class="cat-label">Personal Insurance</span>
+            <h3>Travel Insurance</h3>
+            <p>
+              Covers medical emergencies, evacuation, and trip disruption while
+              travelling locally or overseas. A smart safeguard for every trip.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
+          <article class="service-card reveal delay-1" data-category="personal">
+            <div class="service-card-icon teal">
+              <i class="fas fa-heart-crack"></i>
+            </div>
+            <span class="cat-label">Personal Insurance</span>
+            <h3>Personal Accident Cover</h3>
+            <p>
+              Provides financial support in the event of accidental injury,
+              disability, or death, helping you and your loved ones stay secure.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
+          <!-- EMPLOYEE BENEFITS -->
+          <article
+            class="service-card reveal delay-1"
+            data-category="employee"
+            id="employee"
+            style="scroll-margin-top: 100px"
+          >
+            <div class="service-card-icon purple">
+              <i class="fas fa-user-md"></i>
+            </div>
+            <span class="cat-label">Employee Benefits</span>
+            <h3>Group Medical Insurance</h3>
+            <p>
+              A cornerstone employee benefit that supports health, wellbeing,
+              and talent retention by giving your team access to quality care.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
+          <article class="service-card reveal delay-2" data-category="employee">
+            <div class="service-card-icon purple">
+              <i class="fas fa-users-cog"></i>
+            </div>
+            <span class="cat-label">Employee Benefits</span>
+            <h3>Group Life Insurance</h3>
+            <p>
+              Provides financial protection for employees and their families,
+              helping organisations offer a meaningful safety net beyond salary.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
+          <article class="service-card reveal delay-3" data-category="employee">
+            <div class="service-card-icon purple">
+              <i class="fas fa-piggy-bank"></i>
+            </div>
+            <span class="cat-label">Employee Benefits</span>
+            <h3>Private Pension Schemes</h3>
+            <p>
+              Helps employers structure retirement savings plans that support
+              staff welfare and improve long-term retention.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
+          <article class="service-card reveal delay-1" data-category="employee">
+            <div class="service-card-icon purple">
+              <i class="fas fa-shield-heart"></i>
+            </div>
+            <span class="cat-label">Employee Benefits</span>
+            <h3>Group Personal Accident</h3>
+            <p>
+              Offers employees protection against accidental death, disability,
+              and injury-related costs while strengthening your benefits
+              package.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
+          <!-- SPECIALTY INSURANCE -->
+          <article
+            class="service-card reveal delay-1"
+            data-category="specialty"
+            id="specialty"
+            style="scroll-margin-top: 100px"
+          >
+            <div class="service-card-icon orange">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <span class="cat-label">Specialty Insurance</span>
+            <h3>Cyber Liability Insurance</h3>
+            <p>
+              Protects businesses against data breach costs, cyber extortion,
+              legal fees, and business interruption caused by digital threats.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
+          <article
+            class="service-card reveal delay-2"
+            data-category="specialty"
+          >
+            <div class="service-card-icon orange">
+              <i class="fas fa-gavel"></i>
+            </div>
+            <span class="cat-label">Specialty Insurance</span>
+            <h3>Professional Indemnity</h3>
+            <p>
+              Covers professionals against claims arising from advice,
+              negligence, or errors in service delivery.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
+          <article
+            class="service-card reveal delay-3"
+            data-category="specialty"
+          >
+            <div class="service-card-icon orange">
+              <i class="fas fa-building-columns"></i>
+            </div>
+            <span class="cat-label">Specialty Insurance</span>
+            <h3>Directors & Officers Liability</h3>
+            <p>
+              Protects senior leadership from claims relating to management
+              decisions, governance, and board-level responsibilities.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
+          <article
+            class="service-card reveal delay-1"
+            data-category="specialty"
+          >
+            <div class="service-card-icon orange">
+              <i class="fas fa-hard-hat"></i>
+            </div>
+            <span class="cat-label">Specialty Insurance</span>
+            <h3>Construction All Risks</h3>
+            <p>
+              Covers projects and sites against damage, theft, and unexpected
+              losses while construction is underway.
+            </p>
+            <a href="contact.html" class="learn-more"
+              >Get a Quote <i class="fas fa-arrow-right"></i
+            ></a>
+          </article>
+
           <!-- AGRICULTURE -->
           <article
             class="service-card reveal delay-1"
@@ -800,17 +1001,16 @@
       </div>
     </section>
 
+    <div id="site-footer"></div>
+    <div id="site-chatbot"></div>
+
     <!-- FOOTER -->
-    <footer class="footer">
+    <footer class="footer" style="display: none">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="index.html" class="nav-logo" style="margin-bottom: 20px">
-              <img
-                src="images/logo/CIIA Logo.png"
-                alt="CIIA logo"
-                class="nav-logo-icon"
-              />
+              <img data-detail-src="images.logo" alt="CIIA logo" class="nav-logo-icon" />
               <div class="nav-logo-text">
                 <span class="logo-main">CERUB</span
                 ><span class="logo-sub">Insurance & Investment Agency</span>
@@ -942,6 +1142,10 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
+    <script src="assets/js/details.js"></script>
+    <script src="assets/chatfiles/ciia-chatbot-engine.js"></script>
+    <script src="assets/js/chat.js"></script>
+    <script src="components/loader.js"></script>
+    <script src="assets/js/main.js"></script>
   </body>
 </html>

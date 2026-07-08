@@ -16,6 +16,7 @@
     />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://www.ciia.co.ke/claims.html" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
 
     <link
       rel="stylesheet"
@@ -25,94 +26,11 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/chat.css" />
   </head>
   <body>
-    <!-- NAV -->
-    <nav
-      class="navbar-ciia scrolled"
-      id="navbar"
-      role="navigation"
-      aria-label="Main navigation"
-    >
-      <div class="container">
-        <a href="index.html" class="nav-logo" aria-label="CIIA Home">
-          <img
-            src="images/logo/CIIA Logo.png"
-            alt="CIIA logo"
-            class="nav-logo-icon"
-          />
-          <div class="nav-logo-text">
-            <span class="logo-main">CERUB</span>
-            <span class="logo-sub">Insurance & Investment Agency</span>
-          </div>
-        </a>
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li class="dropdown">
-            <a href="services.html" class="nav-link"
-              >Services
-              <i
-                class="fas fa-chevron-down"
-                style="font-size: 0.6rem; margin-left: 4px"
-              ></i
-            ></a>
-            <div class="dropdown-menu-ciia">
-              <a href="services.html#business" class="dropdown-item-ciia"
-                >Business Insurance</a
-              >
-              <a href="services.html#life" class="dropdown-item-ciia"
-                >Life Insurance</a
-              >
-              <a href="services.html#motor" class="dropdown-item-ciia"
-                >Motor & Transport</a
-              >
-              <a href="services.html#health" class="dropdown-item-ciia"
-                >Health & Personal</a
-              >
-              <a href="services.html#agriculture" class="dropdown-item-ciia"
-                >Agriculture</a
-              >
-              <a href="services.html#investments" class="dropdown-item-ciia"
-                >Investments & Bonds</a
-              >
-            </div>
-          </li>
-          <li><a href="insights.html">Insights</a></li>
-          <li><a href="claims.html" class="active">Claims</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <div class="nav-cta">
-          <a href="contact.html" class="btn-primary-ciia">Get a Quote</a>
-        </div>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </nav>
-    <div class="nav-mobile-overlay" id="mobileOverlay"></div>
-    <nav class="nav-mobile" id="mobileNav">
-      <a href="index.html">Home</a><a href="about.html">About Us</a>
-      <div class="mobile-section-title">Services</div>
-      <a href="services.html#business">Business Insurance</a
-      ><a href="services.html#life">Life Insurance</a>
-      <a href="services.html#motor">Motor & Transport</a
-      ><a href="services.html#health">Health & Personal</a>
-      <a href="services.html#agriculture">Agriculture</a
-      ><a href="services.html#investments">Investments & Bonds</a>
-      <a href="insights.html">Insights</a
-      ><a href="claims.html">Claims Support</a
-      ><a href="contact.html">Contact Us</a>
-      <div style="margin-top: 28px">
-        <a
-          href="contact.html"
-          class="btn-primary-ciia"
-          style="width: 100%; justify-content: center"
-          >Get a Quote</a
-        >
-      </div>
-    </nav>
+    <div id="site-header"></div>
 
     <!-- PAGE HERO -->
     <section class="page-hero" aria-labelledby="claims-hero-heading">
@@ -605,17 +523,16 @@
       </div>
     </section>
 
+    <div id="site-footer"></div>
+    <div id="site-chatbot"></div>
+
     <!-- FOOTER -->
-    <footer class="footer">
+    <footer class="footer" style="display: none">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="index.html" class="nav-logo" style="margin-bottom: 20px">
-              <img
-                src="images/logo/CIIA Logo.png"
-                alt="CIIA logo"
-                class="nav-logo-icon"
-              />
+              <img data-detail-src="images.logo" alt="CIIA logo" class="nav-logo-icon" />
               <div class="nav-logo-text">
                 <span class="logo-main">CERUB</span
                 ><span class="logo-sub">Insurance & Investment Agency</span>
@@ -747,6 +664,10 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
+    <script src="assets/js/details.js"></script>
+    <script src="assets/chatfiles/ciia-chatbot-engine.js"></script>
+    <script src="assets/js/chat.js"></script>
+    <script src="components/loader.js"></script>
+    <script src="assets/js/main.js"></script>
   </body>
 </html>

@@ -1,0 +1,58 @@
+<div class="ciia-chat" aria-live="polite">
+  <button class="ciia-chat-toggle" aria-label="Open CIIA Assistant">
+    <i class="fas fa-comments ciia-chat-icon" aria-hidden="true"></i>
+  </button>
+
+  <div
+    class="ciia-chat-window"
+    role="dialog"
+    aria-hidden="true"
+    aria-label="CIIA Assistant chat"
+  >
+    <div class="ciia-chat-header">
+      <img
+        data-detail-src="images.assistantAvatar"
+        alt="Elsa"
+        class="ciia-header-avatar"
+      />
+      <div>
+        <div class="name">CIIA Assistant</div>
+        <div class="sub">Elsa — Virtual Assistant</div>
+      </div>
+      <button class="ciia-close" aria-label="Close chat">&times;</button>
+    </div>
+
+    <div class="ciia-chat-messages" role="log" aria-live="polite"></div>
+
+    <div class="ciia-quick-actions">
+      <button class="ciia-quick-btn" data-q="Motor Insurance">
+        Motor Insurance
+      </button>
+      <button class="ciia-quick-btn" data-q="Medical Insurance">
+        Medical Insurance
+      </button>
+      <button class="ciia-quick-btn" data-q="Life Insurance">
+        Life Insurance
+      </button>
+      <button class="ciia-quick-btn" data-q="Make a Claim">Make a Claim</button>
+    </div>
+
+    <div class="ciia-chat-input">
+      <textarea
+        class="ciia-textarea"
+        placeholder="Type your message"
+        aria-label="Type your message"
+      ></textarea>
+      <button class="ciia-send" aria-label="Send message">Send</button>
+    </div>
+
+    <div class="ciia-contact-row">
+      <a class="ciia-contact-wa" href="#" role="button"
+        ><i class="fab fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a
+      >
+      <a class="ciia-contact-mail" href="#" role="button"
+        ><i class="fas fa-envelope" aria-hidden="true"></i> Email Us</a
+      >
+    </div>
+  </div>
+</div>
