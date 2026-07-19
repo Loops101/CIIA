@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <nav class="nav-mobile" id="mobileNav" aria-label="Mobile navigation">
   <a href="index.html">Home</a>
   <a href="about.html">About Us</a>
+  <a href="services.html" class="mobile-section-title">Services</a>
   <a href="services.html#business">Business Insurance</a>
   <a href="services.html#life">Life Insurance</a>
   <a href="services.html#motor">Motor &amp; Transport</a>

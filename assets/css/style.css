@@ -3064,6 +3064,49 @@ p {
   }
 }
 
+.contact-form-status {
+  min-height: 1.75rem;
+  margin-top: 18px;
+  font-size: 0.95rem;
+}
+
+.contact-form-buttons {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.contact-form-buttons .btn-primary-ciia,
+.contact-form-buttons .btn-green {
+  width: 100%;
+  justify-content: center;
+  padding: 16px 20px;
+}
+
+.contact-form-separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0 8px;
+}
+
+@media (max-width: 840px) {
+  .contact-form-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-separator {
+    margin: 0 auto;
+    padding: 0;
+  }
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3214,19 +3257,16 @@ p {
   background: var(--light-bg);
   border: 1px solid rgba(0, 0, 0, 0.07);
   border-radius: var(--radius-lg);
-  height: 200px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: #aaa;
-  font-size: 0.85rem;
+  height: 300px;
+  overflow: hidden;
   margin-bottom: 24px;
 }
 
-.map-placeholder .icon {
-  font-size: 2rem;
+.map-placeholder iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 /* =====================================================
@@ -3337,6 +3377,36 @@ p {
   .director-grid {
     grid-template-columns: 1fr 2fr;
     gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mvv-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .mvv-card {
+    padding: 24px 20px;
+  }
+
+  .mvv-card .card-num {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+  }
+
+  .mvv-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+
+  .mvv-card p,
+  .values-list li {
+    font-size: 0.86rem;
+  }
+
+  .values-list {
+    gap: 6px;
   }
 }
 

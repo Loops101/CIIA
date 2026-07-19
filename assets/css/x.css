@@ -3024,6 +3024,36 @@ p {
   }
 }
 
+@media (max-width: 768px) {
+  .mvv-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .mvv-card {
+    padding: 24px 20px;
+  }
+
+  .mvv-card .card-num {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+  }
+
+  .mvv-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+
+  .mvv-card p,
+  .values-list li {
+    font-size: 0.86rem;
+  }
+
+  .values-list {
+    gap: 6px;
+  }
+}
+
 @media (max-width: 900px) {
   .pillars-grid {
     grid-template-columns: 1fr;

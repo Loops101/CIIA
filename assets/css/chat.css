@@ -41,6 +41,7 @@
 .ciia-chat-window {
   position: absolute;
   right: 0;
+  left: auto;
   bottom: 64px; /* sit just above the toggle */
   width: 400px;
   max-width: calc(100vw - 48px);
@@ -269,19 +270,20 @@
 
 @media (max-width: 700px) {
   .ciia-chat-window {
-    /* position: fixed;
-    left: 12px; */
-    right: 12px;
-    bottom: 98px;
-    width: 360px;
-    max-width: none;
-    height: calc(100vh - 260px);
+    left: auto;
+    right: 0;
+    bottom: 72px;
+    width: min(400px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    min-width: 0;
+    height: min(78vh, 560px);
     border-radius: 18px;
     z-index: 2300;
   }
   .ciia-chat {
-    right: 16px;
-    bottom: 16px;
+    left: auto;
+    right: 12px;
+    bottom: 12px;
   }
   .ciia-chat-toggle {
     width: 52px;
@@ -290,11 +292,8 @@
   .ciia-chat-toggle .ciia-chat-icon {
     font-size: 0.8rem;
   }
-  .ciia-chat.open .ciia-chat-toggle {
-    bottom: auto;
-  }
   .ciia-chat.open .ciia-chat-window {
-    bottom: 98px;
+    bottom: 92px;
   }
   .ciia-quick-actions {
     padding: 8px 10px;

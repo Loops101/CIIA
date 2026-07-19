@@ -119,14 +119,24 @@
                 business day.
               </p>
 
-              <form id="contactForm" novalidate aria-label="Contact form">
+              <form
+                id="contactForm"
+                data-web3forms="true"
+                novalidate
+                aria-label="Contact form"
+              >
+                <input
+                  type="hidden"
+                  name="access_key"
+                  value="e4b2b74a-103f-4686-abc2-99443948cdf0"
+                />
                 <div class="form-row full-width">
                   <div class="form-group">
                     <label for="fullName">Full Name *</label>
                     <input
                       type="text"
                       id="fullName"
-                      name="fullName"
+                      name="name"
                       placeholder="John Kamau"
                       required
                       autocomplete="name"
@@ -165,7 +175,7 @@
                   <label for="enquiry">How Can We Help You? *</label>
                   <textarea
                     id="enquiry"
-                    name="enquiry"
+                    name="message"
                     placeholder="Briefly describe what you're looking for or any questions you have…"
                     rows="5"
                     required
@@ -209,31 +219,29 @@
                   </label>
                 </div>
 
-                <div
-                  class="form-actions"
-                  style="
-                    display: flex;
-                    flex-direction: column;
-                    gap: 10px;
-                    margin-top: 8px;
-                  "
-                >
-                  <button
-                    type="submit"
-                    class="btn-primary-ciia"
-                    style="width: 100%; justify-content: center; padding: 16px"
-                  >
-                    <i class="fas fa-paper-plane"></i> Send Message
-                  </button>
-                  <button
-                    type="button"
-                    id="whatsappBtn"
-                    class="btn-green"
-                    style="width: 100%; justify-content: center; padding: 16px"
-                  >
-                    <i class="fab fa-whatsapp"></i> WhatsApp Us
-                  </button>
+                <div class="form-actions">
+                  <div class="contact-form-buttons">
+                    <button
+                      type="submit"
+                      class="btn-primary-ciia contact-submit-btn"
+                    >
+                      <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                    <span class="contact-form-separator">or</span>
+                    <button
+                      type="button"
+                      id="whatsappBtn"
+                      class="btn-green contact-whatsapp-btn"
+                    >
+                      <i class="fab fa-whatsapp"></i> WhatsApp Us
+                    </button>
+                  </div>
                 </div>
+                <div
+                  id="form-status"
+                  aria-live="polite"
+                  class="contact-form-status"
+                ></div>
               </form>
             </div>
           </div>
@@ -250,9 +258,7 @@
                 </div>
                 <div class="contact-info-text">
                   <div class="label">Physical Address</div>
-                  <div class="value" data-detail-computed="address-lines">
-                    
-                  </div>
+                  <div class="value" data-detail-computed="address-lines"></div>
                 </div>
               </div>
 
@@ -346,29 +352,17 @@
               </div>
             </div>
 
-            <!-- Map Placeholder -->
+            <!-- Map -->
             <div class="map-placeholder">
-              <div class="icon">📍</div>
-              <strong style="color: #666">Kahawa House, 7th Floor</strong>
-              <span data-detail-computed="address-full"
-                >Haile Selassie Avenue, Nairobi CBD</span
-              >
-              <a
-                href="https://maps.google.com/?q=Kahawa+House+Nairobi"
-                data-detail-href="contact.office.mapsUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                style="
-                  margin-top: 8px;
-                  font-size: 0.78rem;
-                  font-weight: 700;
-                  color: var(--primary-orange);
-                  text-transform: uppercase;
-                  letter-spacing: 0.05em;
-                "
-              >
-                Open in Google Maps <i class="fas fa-external-link-alt"></i>
-              </a>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d592.9400176469981!2d36.829037143104436!3d-1.2889554795416935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f11659578c88f%3A0xc2b47034b9d02199!2sCOFFEE%20PLAZA!5e0!3m2!1sen!2ske!4v1784499471583!5m2!1sen!2ske"
+                width="100%"
+                height="300"
+                style="border: 0; display: block"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
             </div>
 
             <!-- Social Links -->
@@ -628,5 +622,6 @@
     <script src="assets/js/chat.js"></script>
     <script src="components/loader.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/contact.js"></script>
   </body>
 </html>

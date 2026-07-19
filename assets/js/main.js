@@ -461,6 +461,13 @@ function initContactForm() {
   }
 
   form.addEventListener("submit", (e) => {
+    if (
+      form.dataset.web3forms === "true" ||
+      form.querySelector('input[name="access_key"]')
+    ) {
+      return;
+    }
+
     e.preventDefault();
 
     if (!fullNameInput || !fullNameInput.value.trim()) {
