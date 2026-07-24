@@ -140,7 +140,7 @@ const DEFAULT_STATE = {
       title: "Insurance Services | CIIA",
       description: "",
       keywords: "",
-      canonical: "https://www.ciia.co.ke/services.html",
+      canonical: "https://www.ciia.co.ke/products.html",
       ogTitle: "",
       ogDesc: "",
     },

@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <ul class="nav-links" role="list">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html">Products</a></li>
       <li><a href="claims.html">Claims</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -25,13 +25,13 @@ document.addEventListener("DOMContentLoaded", () => {
 <nav class="nav-mobile" id="mobileNav" aria-label="Mobile navigation">
   <a href="index.html">Home</a>
   <a href="about.html">About Us</a>
-  <a href="services.html" class="mobile-section-title">Services</a>
-  <a href="services.html#business">Business Insurance</a>
-  <a href="services.html#life">Life Insurance</a>
-  <a href="services.html#motor">Motor &amp; Transport</a>
-  <a href="services.html#health">Health &amp; Personal</a>
-  <a href="services.html#agriculture">Agriculture</a>
-  <a href="services.html#investments">Investments &amp; Bonds</a>
+  <a href="products.html" class="mobile-section-title">Products</a>
+  <a href="products.html#business">Business Insurance</a>
+  <a href="products.html#life">Life Insurance</a>
+  <a href="products.html#motor">Motor &amp; Transport</a>
+  <a href="products.html#health">Health &amp; Personal</a>
+  <a href="products.html#agriculture">Agriculture</a>
+  <a href="products.html#investments">Investments &amp; Bonds</a>
   <a href="claims.html">Claims Support</a>
   <a href="contact.html">Contact Us</a>
 </nav>`,
@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="index.html"><i class="fas fa-angle-right"></i> Home</a>
           <a href="about.html"><i class="fas fa-angle-right"></i> About Us</a>
-          <a href="services.html"><i class="fas fa-angle-right"></i> Services</a>
+          <a href="products.html"><i class="fas fa-angle-right"></i> Products</a>
           <a href="claims.html"><i class="fas fa-angle-right"></i> Claims Support</a>
           <a href="contact.html"><i class="fas fa-angle-right"></i> Contact</a>
         </nav>
