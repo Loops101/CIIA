@@ -34,6 +34,16 @@ window.CIIA_DETAILS = {
   },
   images: {
     logo: "assets/images/logo/CIIA Logo.png",
+    // Hero photos (right-hand side of each page's hero). Swap any path for a
+    // Cloudinary URL, e.g. ".../upload/f_auto,q_auto,w_1600/CIIA%20Web%20Assets/heroes/hero-home"
+    heroes: {
+      home: "assets/images/heroes/hero-home.webp",
+      about: "assets/images/heroes/hero-about.webp",
+      products: "assets/images/heroes/hero-products.webp",
+      claims: "assets/images/heroes/hero-claims.webp",
+      contact: "assets/images/heroes/hero-contact.webp",
+      insights: "assets/images/heroes/hero-insights.webp",
+    },
     assistantAvatar: "https://res.cloudinary.com/dw0bhxrml/image/upload/v1783348787/CIIA%20Web%20Assets/avatar/Virtual_Assistant_r4o5jx.jpg",
     director: "https://res.cloudinary.com/dw0bhxrml/image/upload/v1783410066/CIIA%20Web%20Assets/avatar/Director_ffazks.png",
     siteImages: {
@@ -128,10 +138,19 @@ window.CIIA_DETAILS = {
       });
   }
 
+  function applyHeroImages() {
+    const heroes = (details.images && details.images.heroes) || {};
+    document.querySelectorAll("[data-hero]").forEach((el) => {
+      const url = heroes[el.dataset.hero];
+      if (url) el.style.backgroundImage = `url("${url}")`;
+    });
+  }
+
   function applySiteDetails() {
     applyText();
     applyAttributes();
     applyComputedDetails();
+    applyHeroImages();
   }
 
   window.applySiteDetails = applySiteDetails;

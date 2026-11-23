@@ -32,6 +32,14 @@
           kbUrl: KB_URL,
           onLeadCaptured: (lead) => {
             console.log("[CIIA Assistant] Lead captured:", lead);
+            if (window.CIIA_DB) {
+              window.CIIA_DB.submitLead({
+                source: "chatbot",
+                name: lead.name,
+                email: lead.email,
+                original_question: lead.originalQuestion,
+              });
+            }
           },
         })
       : null;

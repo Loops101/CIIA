@@ -30,6 +30,17 @@ if (form) {
 
     const formData = new FormData(form);
 
+    // Save to Supabase regardless of whether the email service succeeds.
+    if (window.CIIA_DB) {
+      window.CIIA_DB.submitLead({
+        source: "contact_form",
+        name: formData.get("name"),
+        email: formData.get("email"),
+        phone: formData.get("phone"),
+        message: formData.get("message"),
+      });
+    }
+
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",

@@ -3607,3 +3607,96 @@ p {
     font-size: 1.6rem;
   }
 }
+
+/* =====================================================
+   HERO PHOTOS - image on the right, fading into the
+   brand green gradient (--gradient-hero)
+   ===================================================== */
+.hero-photo {
+  --hero-w: 58%;
+  --hero-x: 50%;
+  --hero-y: 50%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--hero-w);
+  z-index: 0;
+  background-color: transparent;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: var(--hero-x) var(--hero-y);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 22%,
+    #000 55%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 22%,
+    #000 55%
+  );
+  pointer-events: none;
+}
+
+/* green wash so every photo sits inside the brand palette */
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(13, 31, 15, 0.55) 0%,
+    rgba(26, 58, 42, 0.25) 45%,
+    rgba(11, 149, 67, 0.18) 100%
+  );
+}
+
+.hero-photo[data-hero="home"]     { --hero-w: 64%; --hero-x: 50%; --hero-y: 50%; }
+.hero-photo[data-hero="about"]    { --hero-w: 62%; --hero-x: 50%; --hero-y: 50%; }
+.hero-photo[data-hero="products"] { --hero-w: 62%; --hero-x: 62%; --hero-y: 50%; }
+.hero-photo[data-hero="claims"]   { --hero-w: 46%; --hero-x: 50%; --hero-y: 38%; }
+.hero-photo[data-hero="contact"]  { --hero-w: 42%; --hero-x: 50%; --hero-y: 22%; }
+.hero-photo[data-hero="insights"] { --hero-w: 42%; --hero-x: 50%; --hero-y: 15%; }
+
+.page-hero {
+  min-height: 460px;
+}
+.page-hero > .container {
+  position: relative;
+  z-index: 2;
+}
+.hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Home: keep the stats card on the photo's lower edge so faces stay visible */
+@media (min-width: 992px) {
+  .hero > .container {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero > .container > .row {
+    flex: 1 1 auto;
+  }
+  .hero > .container > .row > .col-lg-6:last-child {
+    align-self: flex-end;
+    padding-bottom: 96px;
+  }
+}
+
+/* Tablet / phone: photo becomes a soft full-width backdrop behind the text */
+@media (max-width: 991.98px) {
+  .hero-photo {
+    width: 100%;
+    opacity: 0.3;
+    -webkit-mask-image: none;
+    mask-image: none;
+    background-position: 70% 30%;
+  }
+}
