@@ -3,6 +3,6 @@
    It is PUBLIC by design - Row Level Security (supabase/schema.sql) is what protects the data.
    NEVER put a secret key (sb_secret_...) or the legacy service_role key here. */
 window.CIIA_SUPABASE = {
-  url: "https://YOUR-PROJECT-REF.supabase.co",
-  anonKey: "YOUR-PUBLISHABLE-KEY",
+  url: "https://oknmqlvwjjykhtsphzge.supabase.co",
+  anonKey: "sb_publishable_NaDIjljANGOea2C2OpnEXw_a6R6aLzl",
 };
