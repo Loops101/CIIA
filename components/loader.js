@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <nav class="navbar-ciia" id="navbar" role="navigation" aria-label="Main navigation">
   <div class="container">
     <a href="index.html" class="nav-logo" aria-label="CIIA Home">
-      <img data-detail-src="images.logo" alt="CIIA logo" class="nav-logo-icon" />
+      <img width="184" height="76" decoding="async" data-detail-src="images.logo" alt="CIIA logo" class="nav-logo-icon" />
       <div class="nav-logo-text">
         <span class="logo-main" data-detail="site.shortName">CERUB</span>
         <span class="logo-sub" data-detail="site.tagline">Insurance &amp; Investment Agency</span>
@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="products.html">Products</a></li>
+      <li><a href="insights.html">Insights</a></li>
       <li><a href="claims.html">Claims</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -32,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <a href="products.html#health">Health &amp; Personal</a>
   <a href="products.html#agriculture">Agriculture</a>
   <a href="products.html#investments">Investments &amp; Bonds</a>
+  <a href="insights.html">Insights</a>
   <a href="claims.html">Claims Support</a>
   <a href="contact.html">Contact Us</a>
 </nav>`,
@@ -41,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="nav-logo" style="margin-bottom: 20px">
-          <img data-detail-src="images.logo" alt="CIIA logo" class="nav-logo-icon" />
+          <img width="184" height="76" loading="lazy" decoding="async" data-detail-src="images.logo" alt="CIIA logo" class="nav-logo-icon" />
           <div class="nav-logo-text">
             <span class="logo-main" data-detail="site.shortName">CERUB</span>
             <span class="logo-sub" data-detail="site.tagline">Insurance &amp; Investment Agency</span>
@@ -55,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <a href="index.html"><i class="fas fa-angle-right"></i> Home</a>
           <a href="about.html"><i class="fas fa-angle-right"></i> About Us</a>
           <a href="products.html"><i class="fas fa-angle-right"></i> Products</a>
+          <a href="insights.html"><i class="fas fa-angle-right"></i> Insights</a>
           <a href="claims.html"><i class="fas fa-angle-right"></i> Claims Support</a>
           <a href="contact.html"><i class="fas fa-angle-right"></i> Contact</a>
         </nav>
@@ -73,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <button class="ciia-chat-toggle" aria-label="Open CIIA Assistant"><i class="fas fa-comments ciia-chat-icon" aria-hidden="true"></i></button>
   <div class="ciia-chat-window" role="dialog" aria-hidden="true" aria-label="CIIA Assistant chat">
     <div class="ciia-chat-header">
-      <img data-detail-src="images.assistantAvatar" alt="Elsa" class="ciia-header-avatar" />
+      <img loading="lazy" decoding="async" data-detail-src="images.assistantAvatar" alt="Elsa" class="ciia-header-avatar" />
       <div><div class="name">CIIA Assistant</div><div class="sub">Elsa - Virtual Assistant</div></div>
       <button class="ciia-close" aria-label="Close chat">&times;</button>
     </div>

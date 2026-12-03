@@ -13,6 +13,7 @@ window.CIIA_DETAILS = {
     tagline: "Insurance & Investment Agency",
     copyrightYear: "2026",
     license: "IRA Licensed Agency",
+    url: "https://www.ciia.co.ke",
   },
   contact: {
     phone: "+254719497579",
@@ -31,6 +32,10 @@ window.CIIA_DETAILS = {
     x: "https://x.com/CIIA_AGENCY",
     facebook: "https://www.facebook.com/futureisCIIA/",
     whatsapp: "https://wa.me/254719497579",
+  },
+  // Downloadable documents. Drop the PDF at this path, or point to a Cloudinary/other URL.
+  documents: {
+    companyProfile: "assets/docs/CIIA-Company-Profile.pdf",
   },
   images: {
     logo: "assets/images/logo/CIIA Logo.png",
@@ -80,6 +85,31 @@ window.CIIA_DETAILS = {
 
 (function () {
   const details = window.CIIA_DETAILS;
+
+  // ---- Image delivery -------------------------------------------------------
+  // Cloudinary URLs above stay as plain originals so they're easy to edit. Here
+  // they are upgraded on the fly: f_auto serves WebP/AVIF where supported,
+  // q_auto:good keeps quality visually identical, and c_limit,w_N only ever
+  // SHRINKS (never upscales). Widths are about 2x the largest on-screen size so
+  // retina screens stay sharp. URLs that already carry transformations are left alone.
+  (function optimizeCloudinaryImages(imgs) {
+    if (!imgs) return;
+    const CLD = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.*)$/;
+    function opt(url, w, q) {
+      const m = typeof url === "string" && CLD.exec(url);
+      if (!m || /^[a-z]{1,3}_[^/]+\//.test(m[2])) return url;
+      return `${m[1]}f_auto,q_auto:${q || "good"},c_limit,w_${w}/${m[2]}`;
+    }
+    const each = (obj, w, q) =>
+      obj && Object.keys(obj).forEach((k) => { obj[k] = opt(obj[k], w, q); });
+
+    imgs.assistantAvatar = opt(imgs.assistantAvatar, 200);
+    imgs.director = opt(imgs.director, 1000);
+    if (imgs.siteImages) imgs.siteImages.insurance = opt(imgs.siteImages.insurance, 1200);
+    each(imgs.siteImages, 900);
+    each(imgs.insuranceLogos, 400, "best");
+    each(imgs.heroes, 1600);
+  })(details.images);
 
   function getValue(path) {
     return path.split(".").reduce((value, key) => value?.[key], details);
@@ -142,7 +172,9 @@ window.CIIA_DETAILS = {
     const heroes = (details.images && details.images.heroes) || {};
     document.querySelectorAll("[data-hero]").forEach((el) => {
       const url = heroes[el.dataset.hero];
-      if (url) el.style.backgroundImage = `url("${url}")`;
+      // Local files are set in CSS (so they load immediately and can be preloaded);
+      // only external overrides (e.g. Cloudinary) are applied here.
+      if (url && !/^assets\//.test(url)) el.style.backgroundImage = `url("${url}")`;
     });
   }
 

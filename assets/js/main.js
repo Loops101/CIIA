@@ -314,11 +314,11 @@ function initHashScroll() {
 function initInsightsFilter() {
   const filterBtns = $$(".insights-cats-filter .filter-btn");
   const searchInput = $("#insightsSearch");
-  const cards = $$(".blog-card");
 
-  if (!cards.length) return;
+  if (!$$(".blog-card").length) return;
 
   const filterAndSearch = () => {
+    const cards = $$(".blog-card"); // looked up each time: cards can be re-rendered from the database
     const activeBtn = $(
       ".filter-btn.active",
       document.querySelector(".insights-cats-filter"),
@@ -333,7 +333,10 @@ function initInsightsFilter() {
       const searchMatch = !query || text.includes(query);
       card.style.display = catMatch && searchMatch ? "flex" : "none";
     });
+    const noRes = document.getElementById("noResults");
+    if (noRes) noRes.style.display = cards.some((c) => c.style.display !== "none") ? "none" : "block";
   };
+  window.CIIA_refilter = filterAndSearch;
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {

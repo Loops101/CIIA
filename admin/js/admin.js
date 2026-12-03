@@ -77,8 +77,8 @@ const DEFAULT_STATE = {
     phoneDisplay: "0719 497 579",
     email: "info@ciia.co.ke",
     whatsapp: "",
-    street: "Kahawa House, 7th Floor",
-    street2: "Haile Selassie Avenue",
+    street: "Coffee House, 7th Floor Room 4",
+    street2: "Next to Kahawa House",
     city: "Nairobi CBD",
     hours: "Mon–Fri 8am–5pm",
     fb: "#",
@@ -400,6 +400,7 @@ const DEFAULT_STATE = {
       ],
     },
   },
+  team: (window.CIIA_TEAM_DEFAULT || []).map((m) => ({ ...m })),
   visibility: {
     "Stats Bar": true,
     "About Preview": true,
@@ -411,6 +412,29 @@ const DEFAULT_STATE = {
     "Contact CTA": true,
   },
 };
+
+// Seed the admin with what the website really shows today (not sample data), so saving
+// a section can never replace live content with placeholders.
+if (window.CIIA_CONTENT_DEFAULT && Array.isArray(CIIA_CONTENT_DEFAULT.posts)) {
+  DEFAULT_STATE.posts = JSON.parse(JSON.stringify(CIIA_CONTENT_DEFAULT.posts));
+}
+if (window.CIIA_DETAILS) {
+  const dt = CIIA_DETAILS, c = dt.contact || {}, o = c.office || {}, sc = dt.social || {};
+  DEFAULT_STATE.contact = {
+    phone: c.phone || "",
+    phoneDisplay: c.phoneDisplay || "",
+    email: c.email || "",
+    whatsapp: c.whatsapp || "",
+    street: o.building || "",
+    street2: o.street || "",
+    city: o.city || "",
+    hours: DEFAULT_STATE.contact.hours,
+    fb: sc.facebook || "",
+    tw: sc.x || "",
+    li: sc.linkedin || "",
+    ig: sc.instagram || "",
+  };
+}
 
 let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
 let editingIdx = { testimonial: -1, post: -1, faq: -1, partner: -1 };
@@ -475,6 +499,7 @@ function renderPanel(id) {
   if (id === "insights") renderPosts();
   if (id === "contact") renderContact();
   if (id === "partners") renderPartners();
+  if (id === "team") renderTeam();
   if (id === "faq") renderFAQs();
   if (id === "branding") renderBranding();
   if (id === "seo") renderSEO();
@@ -658,10 +683,13 @@ function renderPosts() {
     .map(
       (p, i) => `
     <div class="item-row">
-      <div class="item-emoji">${p.emoji || "📄"}</div>
+      <div class="item-emoji">${teamEsc(p.emoji) || "📄"}</div>
       <div class="item-content">
-        <div class="item-name">${p.title}</div>
-        <div class="item-meta"><span class="badge badge-green">${cats[p.category] || p.category}</span> · ${p.date} · ${p.readtime}</div>
+        <div class="item-name">${teamEsc(p.title)}</div>
+        <div class="item-meta"><span class="badge badge-green">${teamEsc(cats[p.category] || p.category)}</span> · ${teamEsc(p.date)} · ${teamEsc(p.readtime)}
+          ${p.featured ? ' · <strong style="color:#a63a14">Featured</strong>' : ""}
+          ${p.published === false ? ' · <strong style="color:#b01248">Draft</strong>' : ""}
+          ${p.body && p.body.trim() ? "" : ' · <span style="color:#999">no full article yet</span>'}</div>
       </div>
       <div class="item-actions">
         <button class="icon-btn" onclick="editPost(${i})"><i class="fas fa-pencil-alt"></i></button>
@@ -673,20 +701,25 @@ function renderPosts() {
     .join("");
 }
 
+function newPostId(title) {
+  const taken = new Set(state.posts.map((p) => p.id));
+  let id;
+  do {
+    id = teamSlug(title).slice(0, 40).replace(/-+$/, "") + "-" + Math.random().toString(36).slice(2, 6);
+  } while (taken.has(id) || id.length < 3);
+  return id;
+}
+
 function openAddPost() {
   editingIdx.post = -1;
-  clearModal([
-    "p-title",
-    "p-summary",
-    "p-readtime",
-    "p-date",
-    "p-emoji",
-    "p-author",
-  ]);
+  clearModal(["p-title", "p-summary", "p-readtime", "p-date", "p-emoji", "p-author", "p-body"]);
   setVal("p-author", "CIIA Team");
+  setVal("p-featured", "no");
+  setVal("p-published", "yes");
   document.getElementById("modal-post-title").textContent = "New Article";
   openModal("modal-post");
 }
+
 function editPost(i) {
   editingIdx.post = i;
   const p = state.posts[i];
@@ -696,31 +729,43 @@ function editPost(i) {
   setVal("p-date", p.date);
   setVal("p-emoji", p.emoji);
   setVal("p-author", p.author);
+  setVal("p-body", p.body || "");
+  setVal("p-featured", p.featured ? "yes" : "no");
+  setVal("p-published", p.published === false ? "no" : "yes");
   document.getElementById("p-category").value = p.category;
   document.getElementById("modal-post-title").textContent = "Edit Article";
   openModal("modal-post");
 }
+
 function savePost() {
-  const p = {
-    title: getVal("p-title"),
-    summary: getVal("p-summary"),
-    category: document.getElementById("p-category").value,
-    readtime: getVal("p-readtime"),
-    date: getVal("p-date"),
-    emoji: getVal("p-emoji"),
-    author: getVal("p-author"),
-  };
-  if (!p.title) {
+  const existing = editingIdx.post >= 0 ? state.posts[editingIdx.post] : null;
+  const title = getVal("p-title").trim();
+  if (!title) {
     showToast("Please enter a title.", "red");
     return;
   }
-  if (editingIdx.post >= 0) state.posts[editingIdx.post] = p;
-  else state.posts.push(p);
+  const p = Object.assign({}, existing || {}, {
+    id: existing && existing.id ? existing.id : newPostId(title),
+    title,
+    summary: getVal("p-summary").trim(),
+    category: document.getElementById("p-category").value,
+    readtime: getVal("p-readtime").trim(),
+    date: getVal("p-date").trim(),
+    emoji: getVal("p-emoji").trim(),
+    author: getVal("p-author").trim(),
+    body: getVal("p-body").replace(/\r/g, "").trim(),
+    featured: getVal("p-featured") === "yes",
+    published: getVal("p-published") !== "no",
+  });
+  if (p.featured) state.posts.forEach((x) => { x.featured = false; });
+  if (existing) state.posts[editingIdx.post] = p;
+  else state.posts.unshift(p);
   closeModal("modal-post");
   renderPosts();
   persistState();
   showToast("Article saved!");
 }
+
 function deletePost(i) {
   confirmDelete(() => {
     state.posts.splice(i, 1);
@@ -1254,8 +1299,16 @@ function clearModal(ids) {
 }
 
 document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+  // Only close when the press AND the release both happen on the dark backdrop.
+  // (Dragging to select text inside the box and letting go outside it fires a click
+  // on the overlay, which used to close the dialog.)
+  let pressedOnBackdrop = false;
+  overlay.addEventListener("mousedown", (e) => {
+    pressedOnBackdrop = e.target === overlay;
+  });
   overlay.addEventListener("click", (e) => {
-    if (e.target === overlay) overlay.classList.remove("open");
+    if (e.target === overlay && pressedOnBackdrop) overlay.classList.remove("open");
+    pressedOnBackdrop = false;
   });
 });
 
@@ -1264,3 +1317,184 @@ document.querySelectorAll(".modal-overlay").forEach((overlay) => {
 // =====================================================
 loadState();
 renderPanel("dashboard");
+
+// =====================================================
+// TEAM (about page + nametag verification links)
+// =====================================================
+function teamEsc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+function teamSlug(name) {
+  return (
+    String(name || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 24) || "member"
+  );
+}
+function newTeamId(name) {
+  const taken = new Set((state.team || []).map((m) => m.id));
+  let id;
+  do {
+    id = teamSlug(name) + "-" + Math.random().toString(36).slice(2, 6);
+  } while (taken.has(id));
+  return id;
+}
+function teamLink(id) {
+  const base = ((window.CIIA_DETAILS && CIIA_DETAILS.site && CIIA_DETAILS.site.url) || "https://www.ciia.co.ke").replace(/\/+$/, "");
+  return base + "/about.html#team-" + id;
+}
+
+function renderTeam() {
+  state.team = state.team || [];
+  const el = document.getElementById("team-list");
+  if (!state.team.length) {
+    el.innerHTML = '<div class="empty-state"><i class="fas fa-users"></i><p>No team members yet.</p></div>';
+    return;
+  }
+  const last = state.team.length - 1;
+  el.innerHTML = state.team
+    .map((m, i) => {
+      const photo = /^(https?:\/\/|assets\/|\/)/.test(m.photo || "")
+        ? `<img src="${teamEsc(m.photo)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`
+        : teamEsc((m.name || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase());
+      const status = m.active === false
+        ? '<span style="color:#b01248;font-weight:700">Inactive</span>'
+        : '<span style="color:#07722f;font-weight:700">Active</span>';
+      return `
+    <div class="item-row">
+      <div class="item-emoji" style="font-size:12px;font-weight:700;overflow:hidden">${photo}</div>
+      <div class="item-content">
+        <div class="item-name">${teamEsc(m.name)}${m.demo ? " (sample)" : ""}</div>
+        <div class="item-meta">${teamEsc(m.role)}${m.staffId ? " · " + teamEsc(m.staffId) : ""} · ${status}</div>
+      </div>
+      <div class="item-actions">
+        <button class="icon-btn" title="Move up" ${i === 0 ? "disabled" : ""} onclick="moveTeam(${i}, -1)"><i class="fas fa-arrow-up"></i></button>
+        <button class="icon-btn" title="Move down" ${i === last ? "disabled" : ""} onclick="moveTeam(${i}, 1)"><i class="fas fa-arrow-down"></i></button>
+        <button class="icon-btn" title="Edit" onclick="editTeam(${i})"><i class="fas fa-pencil-alt"></i></button>
+        <button class="icon-btn danger" title="Delete" onclick="deleteTeam(${i})"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`;
+    })
+    .join("");
+}
+
+function renderTeamVerify(id) {
+  const box = document.getElementById("team-verify-box");
+  const qr = document.getElementById("team-qr");
+  qr.innerHTML = "";
+  if (!id) {
+    setVal("team-link", "");
+    document.getElementById("team-link").placeholder = "Save this member first to generate their link and QR";
+    box.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    return;
+  }
+  box.querySelectorAll("button").forEach((b) => (b.disabled = false));
+  const link = teamLink(id);
+  setVal("team-link", link);
+  if (typeof qrcode !== "function") {
+    qr.style.width = "auto";
+    qr.textContent = "QR library didn't load. Copy the link above into any QR generator.";
+    return;
+  }
+  const q = qrcode(0, "M");
+  q.addData(link);
+  q.make();
+  qr.style.width = "150px";
+  qr.innerHTML = q.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
+}
+
+function openAddTeam() {
+  editingIdx.team = -1;
+  clearModal(["team-name", "team-role", "team-dept", "team-staffid", "team-email", "team-phone", "team-photo", "team-bio"]);
+  setVal("team-status", "active");
+  document.getElementById("modal-team-title").textContent = "Add Team Member";
+  renderTeamVerify(null);
+  openModal("modal-team");
+}
+function editTeam(i) {
+  const m = state.team[i];
+  editingIdx.team = i;
+  setVal("team-name", m.name);
+  setVal("team-role", m.role);
+  setVal("team-dept", m.department);
+  setVal("team-staffid", m.staffId);
+  setVal("team-email", m.email);
+  setVal("team-phone", m.phone);
+  setVal("team-photo", m.photo);
+  setVal("team-bio", m.bio);
+  setVal("team-status", m.active === false ? "inactive" : "active");
+  document.getElementById("modal-team-title").textContent = "Edit Team Member";
+  renderTeamVerify(m.id);
+  openModal("modal-team");
+}
+function saveTeam() {
+  state.team = state.team || [];
+  const name = getVal("team-name").trim();
+  const staffId = getVal("team-staffid").trim();
+  const email = getVal("team-email").trim();
+  const photo = getVal("team-photo").trim();
+  if (!name) return showToast("Enter the person's name.", "red");
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showToast("That email doesn't look right.", "red");
+  if (photo && !/^(https?:\/\/|assets\/|\/)/.test(photo)) return showToast("Photo must be a web link (https://…).", "red");
+  const clash = state.team.findIndex((m, i) => staffId && m.staffId === staffId && i !== editingIdx.team);
+  if (clash >= 0) return showToast("Another member already has that Staff ID.", "red");
+
+  const existing = editingIdx.team >= 0 ? state.team[editingIdx.team] : null;
+  const m = {
+    id: existing ? existing.id : newTeamId(name),
+    name,
+    role: getVal("team-role").trim(),
+    department: getVal("team-dept").trim(),
+    staffId,
+    email,
+    phone: getVal("team-phone").trim(),
+    photo,
+    bio: getVal("team-bio").trim(),
+    active: getVal("team-status") !== "inactive",
+  };
+  if (existing) state.team[editingIdx.team] = m;
+  else state.team.push(m);
+  closeModal("modal-team");
+  renderTeam();
+  persistState();
+  showToast(existing ? "Team member saved!" : "Team member added! Open them to get their QR code.");
+}
+function deleteTeam(i) {
+  confirmDelete(() => {
+    state.team.splice(i, 1);
+    renderTeam();
+    persistState();
+  });
+}
+function moveTeam(i, dir) {
+  const j = i + dir;
+  if (j < 0 || j >= state.team.length) return;
+  [state.team[i], state.team[j]] = [state.team[j], state.team[i]];
+  renderTeam();
+  persistState();
+}
+function copyTeamLink() {
+  const v = getVal("team-link");
+  if (!v) return;
+  (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject())
+    .then(() => showToast("Link copied!"))
+    .catch(() => {
+      document.getElementById("team-link").select();
+      showToast("Press Ctrl+C to copy.", "red");
+    });
+}
+function downloadTeamQR() {
+  const svg = document.querySelector("#team-qr svg");
+  const m = state.team[editingIdx.team];
+  if (!svg || !m) return showToast("QR not available.", "red");
+  const markup = svg.outerHTML.replace("<svg ", '<svg width="800" height="800" ');
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([markup], { type: "image/svg+xml" }));
+  a.download = "ciia-qr-" + m.id + ".svg";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}

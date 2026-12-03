@@ -33,15 +33,25 @@
     if (error) { showToast("Could not load saved content: " + error.message, "red"); return; }
     if (!data.length) return; // first run: keep defaults, they get pushed on first save
     const remote = Object.fromEntries(data.map((r) => [r.key, r.value]));
+    Object.keys(remote).forEach((k) => { synced[k] = JSON.parse(JSON.stringify(remote[k])); });
     state = deepMerge(DEFAULT_STATE, remote);
     localStorage.setItem("ciia_admin_state", JSON.stringify(state)); // offline cache
     renderPanel("dashboard");
   }
 
+  // What the cloud (or, failing that, the built-in file fallback) already holds, per section.
+  // Only sections that differ from this are uploaded, so untouched sections never overwrite
+  // the website's built-in content with admin defaults.
+  const synced = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
   let timer = null;
   async function push() {
-    const rows = Object.keys(state).map((key) => ({ key, value: state[key] }));
+    const rows = Object.keys(state)
+      .filter((k) => JSON.stringify(state[k]) !== JSON.stringify(synced[k]))
+      .map((key) => ({ key, value: state[key] }));
+    if (!rows.length) return;
     const { error } = await db.from("site_content").upsert(rows, { onConflict: "key" });
+    if (!error) rows.forEach((r) => { synced[r.key] = JSON.parse(JSON.stringify(r.value)); });
     showToast(error ? "Cloud save failed: " + error.message : "Saved to cloud", error ? "red" : "green");
   }
 

@@ -41,15 +41,15 @@
     },
 
     /** Read published content. Returns { hero: {...}, stats: [...], ... } */
-    async getContent(keys) {
+    async getContent(keys, opts) {
       const db = getClient();
-      if (!db) return {};
+      if (!db) return opts && opts.strict ? null : {};
       let q = db.from("site_content").select("key,value");
       if (keys && keys.length) q = q.in("key", keys);
       const { data, error } = await q;
       if (error) {
         console.error("[CIIA_DB] content not loaded:", error.message);
-        return {};
+        return opts && opts.strict ? null : {};
       }
       return Object.fromEntries(data.map((r) => [r.key, r.value]));
     },

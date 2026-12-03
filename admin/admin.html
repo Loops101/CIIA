@@ -253,6 +253,9 @@
       <button class="nav-item" onclick="showPanel('partners')">
         <i class="fas fa-handshake"></i> Partners
       </button>
+      <button class="nav-item" onclick="showPanel('team')">
+        <i class="fas fa-users"></i> Team
+      </button>
       <button class="nav-item" onclick="showPanel('faq')">
         <i class="fas fa-question-circle"></i> FAQ
       </button>
@@ -679,7 +682,7 @@
                 <input
                   type="text"
                   id="contact-street"
-                  placeholder="Kahawa House, 7th Floor"
+                  placeholder="Coffee House, 7th Floor Room 4"
                 />
               </div>
               <div class="field">
@@ -687,7 +690,7 @@
                 <input
                   type="text"
                   id="contact-street2"
-                  placeholder="Haile Selassie Avenue"
+                  placeholder="Next to Kahawa House"
                 />
               </div>
               <div class="field">
@@ -772,6 +775,41 @@
               </button>
             </div>
             <div class="item-list" id="partners-list"></div>
+          </div>
+        </div>
+
+        <!-- ===========================
+         TEAM
+         =========================== -->
+        <div class="panel" id="panel-team">
+          <div class="section-head">
+            <div class="eyebrow">Site Info</div>
+            <h2>Team Members</h2>
+            <p>
+              Shown on the About page. Each person gets a permanent link and QR
+              code for their name tag, so visitors can verify who they are
+              dealing with.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom: 16px">
+            <p style="font-size: 13px; line-height: 1.6; color: var(--text-soft); margin: 0">
+              <strong>When someone leaves,</strong> set them to
+              <em>Inactive</em> instead of deleting them. Their QR code then
+              says "Not a current team member". Deleting makes it say "No
+              matching team member". Only add details you are happy to publish:
+              this page is public.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="fas fa-users"></i> Team List</div>
+              <button class="btn btn-green" onclick="openAddTeam()">
+                <i class="fas fa-plus"></i> Add Member
+              </button>
+            </div>
+            <div class="item-list" id="team-list"></div>
           </div>
         </div>
 
@@ -1361,6 +1399,31 @@
           <label>Author</label
           ><input type="text" id="p-author" value="CIIA Team" />
         </div>
+        <div class="field">
+          <label>Full Article (shown when readers click "Read More")</label>
+          <textarea id="p-body" rows="12" placeholder="Write the article here…"></textarea>
+          <small style="color: var(--text-soft); font-size: 11px; line-height: 1.5; display: block; margin-top: 4px">
+            Leave a blank line between paragraphs. Start a line with <code>## </code> for a heading,
+            <code>- </code> for bullets or <code>1. </code> for a numbered list. Use <code>**bold**</code>
+            and <code>[link text](https://…)</code>. Leave empty to show only the summary with a "full article coming soon" note.
+          </small>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Featured article</label>
+            <select id="p-featured">
+              <option value="no">No</option>
+              <option value="yes">Yes (big banner at the top; only one at a time)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Status</label>
+            <select id="p-published">
+              <option value="yes">Published</option>
+              <option value="no">Draft (hidden from the website)</option>
+            </select>
+          </div>
+        </div>
         <div class="modal-footer">
           <button class="btn btn-muted" onclick="closeModal('modal-post')">
             Cancel
@@ -1446,6 +1509,59 @@
       </div>
     </div>
 
+    <!-- Team Modal -->
+    <div class="modal-overlay" id="modal-team">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title" id="modal-team-title">Add Team Member</div>
+          <button class="modal-close" onclick="closeModal('modal-team')">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Full Name</label><input type="text" id="team-name" placeholder="e.g. Jane Wanjiru" /></div>
+          <div class="field"><label>Job Title</label><input type="text" id="team-role" placeholder="e.g. Insurance Advisor" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Department</label><input type="text" id="team-dept" placeholder="e.g. Advisory" /></div>
+          <div class="field"><label>Staff ID</label><input type="text" id="team-staffid" placeholder="e.g. CIIA-014" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Work Email</label><input type="email" id="team-email" placeholder="name@ciia.co.ke" /></div>
+          <div class="field"><label>Work Phone</label><input type="text" id="team-phone" placeholder="+254 7XX XXX XXX" /></div>
+        </div>
+        <div class="field">
+          <label>Photo URL</label>
+          <input type="text" id="team-photo" placeholder="https://res.cloudinary.com/.../jane.jpg" />
+          <small style="color: var(--text-soft); font-size: 11px">Upload the photo to Cloudinary (square, face centred) and paste the link. Leave blank to show initials.</small>
+        </div>
+        <div class="field"><label>Short Bio</label><textarea id="team-bio" rows="4" placeholder="Experience, specialities, products handled…"></textarea></div>
+        <div class="field">
+          <label>Status</label>
+          <select id="team-status">
+            <option value="active">Active (shown on the website)</option>
+            <option value="inactive">Inactive (left CIIA, hidden, QR shows "not a current member")</option>
+          </select>
+        </div>
+
+        <div class="field" id="team-verify-box">
+          <label>Verification link &amp; QR (for the name tag)</label>
+          <input type="text" id="team-link" readonly />
+          <div id="team-qr" style="width: 150px; margin: 10px 0; background: white"></div>
+          <div class="field-row">
+            <button type="button" class="btn btn-muted" onclick="copyTeamLink()"><i class="fas fa-link"></i> Copy link</button>
+            <button type="button" class="btn btn-muted" onclick="downloadTeamQR()"><i class="fas fa-download"></i> Download QR (SVG)</button>
+          </div>
+          <small style="color: var(--text-soft); font-size: 11px">This link never changes, even if you edit the name. Test-scan the printed tag before issuing it.</small>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-muted" onclick="closeModal('modal-team')">Cancel</button>
+          <button class="btn btn-green" onclick="saveTeam()">Save Member</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Service Modal -->
     <div class="modal-overlay" id="modal-service">
       <div class="modal">
@@ -1520,6 +1636,10 @@
       <i class="fas fa-check-circle"></i><span id="toast-msg">Saved!</span>
     </div>
 
+    <script src="../assets/js/details.js"></script>
+    <script src="../assets/js/content-default.js"></script>
+    <script src="../assets/js/team-data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
     <script src="js/admin.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
     <script src="../assets/js/supabase-config.js"></script>
@@ -1561,7 +1681,7 @@ const DEFAULT_STATE = {
   contact: {
     phone: '+254719497579', phoneDisplay: '0719 497 579',
     email: 'info@ciia.co.ke', whatsapp: '',
-    street: 'Kahawa House, 7th Floor', street2: 'Haile Selassie Avenue',
+    street: 'Coffee House, 7th Floor Room 4', street2: 'Next to Kahawa House',
     city: 'Nairobi CBD', hours: 'Mon–Fri 8am–5pm',
     fb: '#', tw: '#', li: '#', ig: '#'
   },

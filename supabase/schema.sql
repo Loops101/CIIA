@@ -94,6 +94,20 @@ create policy "leads admin read"   on public.leads for select to authenticated u
 create policy "leads admin update" on public.leads for update to authenticated using (public.is_admin()) with check (public.is_admin());
 create policy "leads admin delete" on public.leads for delete to authenticated using (public.is_admin());
 
+-- ---------- 4b. Table privileges --------------------------------------
+-- Newer Supabase projects don't auto-grant table access to the API roles.
+-- Without these you get "permission denied for table ...". RLS (above) still
+-- decides which rows each role may touch.
+grant usage on schema public to anon, authenticated;
+
+grant insert on public.leads to anon, authenticated;
+grant select, update, delete on public.leads to authenticated;
+
+grant select on public.site_content to anon, authenticated;
+grant insert, update, delete on public.site_content to authenticated;
+
+grant select on public.admins to authenticated;
+
 -- ---------- 5. After creating your admin user -------------------------
 -- Dashboard > Authentication > Users > Add user, then run (use your email):
 --
